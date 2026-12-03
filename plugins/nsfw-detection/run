@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+data=${PIGEON_PLUGIN_DATA:-"$PWD/.data"}
+case "${1:-}" in
+    --setup|--uninstall) exit 0 ;; # Neither setup nor uninstall contacts the network.
+    --version) printf '%s\n' 0.1.0; exit 0 ;;
+    --plugin|--health|--self-test) ;;
+    *) printf '%s\n' "Usage: run --plugin|--setup|--health|--self-test|--version" >&2; exit 2 ;;
+esac
+export PIGEON_PLUGIN_DATA="$data"
+if [ -x "$data/runtime/bin/python" ]; then
+    exec "$data/runtime/bin/python" -E -s -B plugin.py "$@"
+fi
+exec python3 -E -s -B plugin.py "$@"

@@ -1138,6 +1138,162 @@
       "approved": true
     },
     {
+      "id": "nsfw-detection",
+      "name": "Local NSFW Detection",
+      "version": "0.1.0",
+      "category": "Media",
+      "kind": "app",
+      "description": "Opt-in CPU scoring for up to 20 selected local images. Requires a Pigeon build with NSFW metadata support and a Python CPU runtime. The verified model is downloaded only on request.",
+      "author": "Pigeon",
+      "licence": "PolyForm-Shield-1.0.0",
+      "sdk": "python",
+      "worker": {
+        "runtime": "python3",
+        "python": ">=3.12,<3.13",
+        "entry": "run",
+        "protocol": 2,
+        "standalone": true,
+        "requirementsFile": "requirements.txt",
+        "requires": [
+          "numpy",
+          "onnxruntime",
+          "Pillow"
+        ],
+        "commands": {
+          "setup": "run --setup",
+          "health": "run --health",
+          "selfTest": "run --self-test",
+          "plugin": "run --plugin",
+          "uninstall": "run --uninstall"
+        }
+      },
+      "files": [
+        {
+          "path": "plugin.json",
+          "bytes": 2436,
+          "sha256": "7eb60a34ed68d78846f6ffb81a2f060ca0faead197a209b0f4d0ce9f575402ec"
+        },
+        {
+          "path": "run",
+          "executable": true,
+          "bytes": 547,
+          "sha256": "b494e681bc68cbf8fe12365429a9e2f282a9c5563fb1ec370d87a61aaab1d615"
+        },
+        {
+          "path": "plugin.py",
+          "bytes": 10882,
+          "sha256": "04290b916364d6c6db166c84e0356d72f37d92dcabd2ec5b53d79a0b4e992622"
+        },
+        {
+          "path": "model.py",
+          "bytes": 4692,
+          "sha256": "9f21e33cbfd1282a60c7d7c97a0108301c4b318ac44f5a6afb2114c408a9c849"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 48,
+          "sha256": "4a90e654b87fd51252af3cb1c88ca4f428ac0aab066283d66d7c37e4385d9189"
+        },
+        {
+          "path": "README.md",
+          "bytes": 3392,
+          "sha256": "0a691ca766387ee4d6ca38e81be6cceed79dbedbff0571133a5dfb7837d8b920"
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 5748,
+          "sha256": "56328093d57c87dcf2811ddcc824caf2723a07ffc332e6fbe4f9f108a2893a91"
+        },
+        {
+          "path": "pigeon_plugin/__init__.py",
+          "bytes": 1572,
+          "sha256": "664ef0bd7892ba60879451da9b9e5b668a6ce9944117a4345ce1d2cedc2ba715"
+        },
+        {
+          "path": "pigeon_plugin/contribution.py",
+          "bytes": 3058,
+          "sha256": "92d5a0f2dae6c5c7e59e30d772cfba9970984775dd868808e429a92cbf76447b"
+        },
+        {
+          "path": "pigeon_plugin/draw.py",
+          "bytes": 3653,
+          "sha256": "8e7c753d98942ba4fae2588c10959440523049184f0f77bf65fd7569a65a181f"
+        },
+        {
+          "path": "pigeon_plugin/protocol.py",
+          "bytes": 1704,
+          "sha256": "ddc45a42c8624ffd65b60de2c99291a58830c713eaa176e735eb13addbb3ae68"
+        },
+        {
+          "path": "pigeon_plugin/runtime.py",
+          "bytes": 24012,
+          "sha256": "0045949c1be3a075c3d3eb768ef946278367f6f9a184ef993393dbf5dff71f46"
+        },
+        {
+          "path": "pigeon_plugin/scene.py",
+          "bytes": 12308,
+          "sha256": "55197e85972a9fa1649a90fc74cac9d95f3afb48ff305bbe2c52be0f8104f584"
+        },
+        {
+          "path": "pigeon_plugin/SDK_SOURCE.json",
+          "bytes": 234,
+          "sha256": "2e315ee92134819640cb66e75a8e15fb0030613c3ef3bd4ba5094c33281f52f8"
+        }
+      ],
+      "models": [
+        {
+          "id": "falconsai-nsfw-uint8",
+          "name": "Falconsai NSFW image detection (CPU uint8 ONNX)",
+          "file": "falconsai-1ceb3c7fe1e9f3f2507e6df577437f23a9149fd5-uint8.onnx",
+          "url": "https://huggingface.co/onnx-community/nsfw_image_detection-ONNX/resolve/1ceb3c7fe1e9f3f2507e6df577437f23a9149fd5/onnx/model_uint8.onnx",
+          "bytes": 87333629,
+          "sha256": "d9afb1e057104e6cc8616d174f0f6a8b8b0389c839eea7d5efa4bdf1a77efd27",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "network": [
+        "huggingface.co",
+        "cas-bridge.xethub.hf.co"
+      ],
+      "privacy": "Setup and discovery are offline. An explicit download contacts Hugging Face for the model. Selected images are never uploaded; an explicit local scan stores a score, provenance and the plugin's own tag in your library.",
+      "ui": {
+        "protocol": 2,
+        "activation": "visible",
+        "permissions": [
+          "library.read",
+          "library.write",
+          "windows"
+        ],
+        "contributions": [
+          {
+            "slot": "asset.action",
+            "id": "analyze",
+            "title": "Analyze NSFW locally...",
+            "icon": "eye-slash",
+            "selection": "any",
+            "applies_to": {
+              "kinds": [
+                "image"
+              ],
+              "min": 1,
+              "max": 20
+            }
+          },
+          {
+            "slot": "modal",
+            "id": "consent",
+            "title": "Local NSFW detection",
+            "modal": true,
+            "size": "medium",
+            "resizable": false
+          }
+        ]
+      },
+      "operations": [],
+      "path": "plugins/nsfw-detection",
+      "approved": true
+    },
+    {
       "id": "reelio",
       "name": "Reelio",
       "version": "2.0.0",

@@ -1,0 +1,72 @@
+{
+  "id": "nsfw-detection",
+  "name": "Local NSFW Detection",
+  "version": "0.1.0",
+  "category": "Media",
+  "kind": "app",
+  "description": "Opt-in CPU scoring for up to 20 selected local images. Requires a Pigeon build with NSFW metadata support and a Python CPU runtime. The verified model is downloaded only on request.",
+  "author": "Pigeon",
+  "licence": "PolyForm-Shield-1.0.0",
+  "sdk": "python",
+  "worker": {
+    "runtime": "python3",
+    "python": ">=3.12,<3.13",
+    "entry": "run",
+    "protocol": 2,
+    "standalone": true,
+    "requirementsFile": "requirements.txt",
+    "requires": ["numpy", "onnxruntime", "Pillow"],
+    "commands": {
+      "setup": "run --setup",
+      "health": "run --health",
+      "selfTest": "run --self-test",
+      "plugin": "run --plugin",
+      "uninstall": "run --uninstall"
+    }
+  },
+  "files": [
+    {"path": "plugin.json"},
+    {"path": "run", "executable": true},
+    {"path": "plugin.py"},
+    {"path": "model.py"},
+    {"path": "requirements.txt"},
+    {"path": "README.md"},
+    {"path": "LICENSE.md"}
+  ],
+  "models": [
+    {
+      "id": "falconsai-nsfw-uint8",
+      "name": "Falconsai NSFW image detection (CPU uint8 ONNX)",
+      "file": "falconsai-1ceb3c7fe1e9f3f2507e6df577437f23a9149fd5-uint8.onnx",
+      "url": "https://huggingface.co/onnx-community/nsfw_image_detection-ONNX/resolve/1ceb3c7fe1e9f3f2507e6df577437f23a9149fd5/onnx/model_uint8.onnx",
+      "bytes": 87333629,
+      "sha256": "d9afb1e057104e6cc8616d174f0f6a8b8b0389c839eea7d5efa4bdf1a77efd27",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "network": ["huggingface.co", "cas-bridge.xethub.hf.co"],
+  "privacy": "Setup and discovery are offline. An explicit download contacts Hugging Face for the model. Selected images are never uploaded; an explicit local scan stores a score, provenance and the plugin's own tag in your library.",
+  "ui": {
+    "protocol": 2,
+    "activation": "visible",
+    "permissions": ["library.read", "library.write", "windows"],
+    "contributions": [
+      {
+        "slot": "asset.action",
+        "id": "analyze",
+        "title": "Analyze NSFW locally...",
+        "icon": "eye-slash",
+        "selection": "any",
+        "applies_to": {"kinds": ["image"], "min": 1, "max": 20}
+      },
+      {
+        "slot": "modal",
+        "id": "consent",
+        "title": "Local NSFW detection",
+        "modal": true,
+        "size": "medium",
+        "resizable": false
+      }
+    ]
+  }
+}
